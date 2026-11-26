@@ -1,0 +1,19 @@
+[
+  {
+    "id": "move-1",
+    "scope": [
+      "river.example.test"
+    ],
+    "from": "old",
+    "to": "new",
+    "phase": "approved"
+  },
+  {
+    "id": "keep-2",
+    "scope": [
+      "park.example.test"
+    ],
+    "operator": "old",
+    "phase": "unaffected"
+  }
+]

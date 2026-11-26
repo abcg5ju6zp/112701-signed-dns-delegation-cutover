@@ -1,0 +1,26 @@
+[
+  {
+    "id": "parent-old",
+    "zone": "river.example.test",
+    "published": "chain-old",
+    "at": 40,
+    "keep_until": 70
+  },
+  {
+    "id": "parent-update",
+    "zone": "river.example.test",
+    "authorized_chains": [
+      "chain-old",
+      "chain-new"
+    ],
+    "published_at": 54
+  },
+  {
+    "id": "new-served",
+    "zone": "river.example.test",
+    "served": [
+      "chain-new"
+    ],
+    "first_seen": 52
+  }
+]

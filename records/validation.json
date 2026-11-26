@@ -1,0 +1,24 @@
+[
+  {
+    "id": "view-a",
+    "zone": "river.example.test",
+    "observed": 58,
+    "trusted": "chain-new",
+    "state": "valid"
+  },
+  {
+    "id": "view-b",
+    "zone": "river.example.test",
+    "observed": 49,
+    "received": 62,
+    "trusted": "chain-old",
+    "cache_until": 70
+  },
+  {
+    "id": "retire-1",
+    "zone": "river.example.test",
+    "old_chain": "chain-old",
+    "planned": 61,
+    "applied": false
+  }
+]
