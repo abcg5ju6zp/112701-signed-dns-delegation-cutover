@@ -1,0 +1,128 @@
+{
+  "id": "ticket-recheck-river.example.test-retire-1",
+  "kind": "pre_retirement_reobservation",
+  "zone": "river.example.test",
+  "retirement_id": "retire-1",
+  "opened_at": 62,
+  "status": "pending_fresh_evidence",
+  "wait_until": 70,
+  "needed_confirmations": [
+    {
+      "party": "observer",
+      "message": "观测点 ['view-b'] 仍在缓存有效期内信任 chain-old；上级区旧证明保留期限记录为 ['parent-old']。重叠窗口边界为 70，最早在 as_of>70 并取得新鲜复核后再办理 retire-1。",
+      "evidence_ids": [
+        "view-b",
+        "parent-old",
+        "parent-update"
+      ]
+    }
+  ],
+  "used_publication_ids": [
+    "parent-old",
+    "parent-update"
+  ],
+  "used_observation_ids": [
+    "view-b"
+  ],
+  "evidence_snapshot": {
+    "publications": [
+      {
+        "source": "dns_state",
+        "id": "parent-old",
+        "record": {
+          "id": "parent-old",
+          "zone": "river.example.test",
+          "published": "chain-old",
+          "at": 40,
+          "keep_until": 70
+        }
+      },
+      {
+        "source": "dns_state",
+        "id": "parent-update",
+        "record": {
+          "id": "parent-update",
+          "zone": "river.example.test",
+          "authorized_chains": [
+            "chain-old",
+            "chain-new"
+          ],
+          "published_at": 54
+        }
+      }
+    ],
+    "observations": [
+      {
+        "source": "validation",
+        "id": "view-b",
+        "record": {
+          "id": "view-b",
+          "zone": "river.example.test",
+          "observed": 49,
+          "received": 62,
+          "trusted": "chain-old",
+          "cache_until": 70
+        }
+      }
+    ]
+  },
+  "handling_log": [
+    {
+      "handled_at": 62,
+      "action": "open_reobservation_request",
+      "disposition": "wait_cache_window",
+      "finding": "旧缓存/证明仍在有效期，退旧条件不满足；派单等待窗口结束后的新鲜复核。",
+      "used_publication_ids": [
+        "parent-old",
+        "parent-update"
+      ],
+      "used_observation_ids": [
+        "view-b"
+      ],
+      "evidence_snapshot": {
+        "publications": [
+          {
+            "source": "dns_state",
+            "id": "parent-old",
+            "record": {
+              "id": "parent-old",
+              "zone": "river.example.test",
+              "published": "chain-old",
+              "at": 40,
+              "keep_until": 70
+            }
+          },
+          {
+            "source": "dns_state",
+            "id": "parent-update",
+            "record": {
+              "id": "parent-update",
+              "zone": "river.example.test",
+              "authorized_chains": [
+                "chain-old",
+                "chain-new"
+              ],
+              "published_at": 54
+            }
+          }
+        ],
+        "observations": [
+          {
+            "source": "validation",
+            "id": "view-b",
+            "record": {
+              "id": "view-b",
+              "zone": "river.example.test",
+              "observed": 49,
+              "received": 62,
+              "trusted": "chain-old",
+              "cache_until": 70
+            }
+          }
+        ]
+      },
+      "external_lookup_performed": false
+    }
+  ],
+  "external_lookup_performed": false
+}

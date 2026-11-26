@@ -1,0 +1,656 @@
+{
+  "report": "dnssec-handover-audit",
+  "language": "zh-CN",
+  "records_dir": "records",
+  "as_of": 62,
+  "mode": "offline_read_only",
+  "external_resolution_performed": false,
+  "sources": {
+    "dns_state": 3,
+    "handover": 2,
+    "validation": 3
+  },
+  "validation_policy": {
+    "keep_dnssec_validation_enabled": true,
+    "disable_validation_recommended": false,
+    "guidance": "证据不足时等待相关方确认或派单补证，并维持双链重叠；不得建议关闭验证。"
+  },
+  "summary": {
+    "ready_to_complete": [
+      {
+        "zone": "river.example.test",
+        "decision": "complete_new_handover_hold_old_retirement",
+        "plans": [
+          "move-1"
+        ]
+      }
+    ],
+    "waiting": [
+      {
+        "zone": "river.example.test",
+        "subject": "retire-1",
+        "status": "wait_cache_window",
+        "wait_until": 70,
+        "missing_confirmations": [
+          {
+            "party": "observer",
+            "message": "观测点 ['view-b'] 仍在缓存有效期内信任 chain-old；上级区旧证明保留期限记录为 ['parent-old']。重叠窗口边界为 70，最早在 as_of>70 并取得新鲜复核后再办理 retire-1。",
+            "evidence_ids": [
+              "view-b",
+              "parent-old",
+              "parent-update"
+            ]
+          }
+        ]
+      }
+    ],
+    "rollback_safe": [
+      {
+        "zone": "river.example.test",
+        "to": "chain-old",
+        "until": 70,
+        "evidence_ids": [
+          "parent-old",
+          "parent-update",
+          "view-b"
+        ]
+      }
+    ],
+    "unaffected": [
+      "park.example.test"
+    ],
+    "executed_retirements": [],
+    "open_tickets": 2,
+    "corrections": []
+  },
+  "domains": [
+    {
+      "zone": "park.example.test",
+      "participation": "unaffected",
+      "plans": [
+        {
+          "id": "keep-2",
+          "source": "handover",
+          "phase": "unaffected",
+          "from": null,
+          "to": null,
+          "operator": "old",
+          "planned_at": null
+        }
+      ],
+      "evidence": {
+        "issuances": [],
+        "serving": [],
+        "observations": [],
+        "retirements": [],
+        "superseded": []
+      },
+      "decision": "unaffected_keep_current",
+      "handover": {
+        "status": "unaffected",
+        "checks": [],
+        "missing_confirmations": [],
+        "note": "登记为不参与本次调整；不生成任何变更、退旧、重开或派单动作。"
+      },
+      "retirements": [],
+      "rollback": {
+        "status": "not_assessed_no_change_planned",
+        "note": "无变更即无回退需要；本地资料中也没有该域的状态批次，保持原负责方现状。"
+      },
+      "observation_groups": [],
+      "actions": [
+        "保持现状，不纳入本次调整，避免不参与子区回退。"
+      ]
+    },
+    {
+      "zone": "river.example.test",
+      "participation": "move",
+      "plans": [
+        {
+          "id": "move-1",
+          "source": "handover",
+          "phase": "approved",
+          "from": "old",
+          "to": "new",
+          "operator": null,
+          "planned_at": null
+        }
+      ],
+      "evidence": {
+        "issuances": [
+          "parent-old",
+          "parent-update"
+        ],
+        "serving": [
+          "new-served"
+        ],
+        "observations": [
+          "view-a",
+          "view-b"
+        ],
+        "retirements": [
+          "retire-1"
+        ],
+        "superseded": []
+      },
+      "handover": {
+        "status": "ready_to_complete",
+        "plans": [
+          {
+            "plan_id": "move-1",
+            "target_chain": "chain-new",
+            "already_completed": false,
+            "ready": true,
+            "checks": [
+              {
+                "name": "registry_move_approved",
+                "party": "authority",
+                "ok": true,
+                "evidence_ids": [
+                  "move-1"
+                ],
+                "detail": "交接登记 move-1 状态=approved，目标=chain-new"
+              },
+              {
+                "name": "parent_authorization_published",
+                "party": "parent",
+                "ok": true,
+                "evidence_ids": [
+                  "parent-update"
+                ],
+                "pending_ids": [],
+                "detail": "上级区已颁布包含目标链的授权/证明"
+              },
+              {
+                "name": "new_chain_served_and_signed",
+                "party": "operator_new",
+                "ok": true,
+                "evidence_ids": [
+                  "new-served"
+                ],
+                "pending_ids": [],
+                "detail": "新维护方已发布目标链签署范围"
+              },
+              {
+                "name": "independent_validation_of_new_chain",
+                "party": "observer",
+                "ok": true,
+                "evidence_ids": [
+                  "view-a"
+                ],
+                "detail": "存在观测点对目标链的有效确认"
+              }
+            ],
+            "missing_confirmations": []
+          }
+        ],
+        "checks": [
+          {
+            "name": "registry_move_approved",
+            "party": "authority",
+            "ok": true,
+            "evidence_ids": [
+              "move-1"
+            ],
+            "detail": "交接登记 move-1 状态=approved，目标=chain-new"
+          },
+          {
+            "name": "parent_authorization_published",
+            "party": "parent",
+            "ok": true,
+            "evidence_ids": [
+              "parent-update"
+            ],
+            "pending_ids": [],
+            "detail": "上级区已颁布包含目标链的授权/证明"
+          },
+          {
+            "name": "new_chain_served_and_signed",
+            "party": "operator_new",
+            "ok": true,
+            "evidence_ids": [
+              "new-served"
+            ],
+            "pending_ids": [],
+            "detail": "新维护方已发布目标链签署范围"
+          },
+          {
+            "name": "independent_validation_of_new_chain",
+            "party": "observer",
+            "ok": true,
+            "evidence_ids": [
+              "view-a"
+            ],
+            "detail": "存在观测点对目标链的有效确认"
+          }
+        ],
+        "missing_confirmations": []
+      },
+      "observation_groups": [
+        {
+          "group": "zone-default",
+          "operative_trusted_chains": [
+            "chain-new",
+            "chain-old"
+          ],
+          "disagreement": true,
+          "views": [
+            {
+              "id": "view-a",
+              "source": "validation",
+              "chain": "chain-new",
+              "valid": true,
+              "witnessed_at": 58,
+              "received_at": null,
+              "available": true,
+              "horizon": null,
+              "cache_active": false,
+              "expired": false,
+              "no_horizon": true,
+              "observer": null,
+              "group": null
+            },
+            {
+              "id": "view-b",
+              "source": "validation",
+              "chain": "chain-old",
+              "valid": true,
+              "witnessed_at": 49,
+              "received_at": 62,
+              "available": true,
+              "horizon": 70,
+              "cache_active": true,
+              "expired": false,
+              "no_horizon": false,
+              "observer": null,
+              "group": null
+            }
+          ]
+        }
+      ],
+      "retirements": [
+        {
+          "id": "retire-1",
+          "zone": "river.example.test",
+          "old_chain": "chain-old",
+          "planned_at": 61,
+          "lifecycle": "planned",
+          "applied": false,
+          "fact_preserved": null,
+          "correction_ids": [],
+          "decision": "must_wait",
+          "status": "wait_cache_window",
+          "wait_until": 70,
+          "blocking_observation_ids": [
+            "view-b"
+          ],
+          "parent_evidence_ids": [
+            "parent-old",
+            "parent-update"
+          ],
+          "missing_confirmations": [
+            {
+              "party": "observer",
+              "message": "观测点 ['view-b'] 仍在缓存有效期内信任 chain-old；上级区旧证明保留期限记录为 ['parent-old']。重叠窗口边界为 70，最早在 as_of>70 并取得新鲜复核后再办理 retire-1。",
+              "evidence_ids": [
+                "view-b",
+                "parent-old",
+                "parent-update"
+              ]
+            }
+          ],
+          "recommended_action": "暂不执行退旧，维持旧证明与双链重叠至窗口结束并取得新鲜复核。"
+        }
+      ],
+      "rollback": {
+        "to_chain": "chain-old",
+        "safe_now": true,
+        "blocked_by_executed_retirement": false,
+        "supported_until": 70,
+        "parent_evidence_ids": [
+          "parent-old",
+          "parent-update"
+        ],
+        "observation_ids": [
+          "view-b"
+        ],
+        "status": "safe_now",
+        "note": "回退 chain-old 当前仍安全，交叉证据有效期至 70（含），之后需上级区/观测点新证据才能继续主张可回退。",
+        "options": [
+          {
+            "to_chain": "chain-old",
+            "safe_now": true,
+            "blocked_by_executed_retirement": false,
+            "supported_until": 70,
+            "parent_evidence_ids": [
+              "parent-old",
+              "parent-update"
+            ],
+            "observation_ids": [
+              "view-b"
+            ],
+            "status": "safe_with_overlap_window",
+            "note": "回退 chain-old 当前仍安全，交叉证据有效期至 70（含），之后需上级区/观测点新证据才能继续主张可回退。"
+          }
+        ]
+      },
+      "actions": [
+        "交叉证据闭环，可由交接负责人确认 river.example.test 交接完成（登记 move-1）。",
+        "retire-1：暂不执行退旧，维持旧证明与双链重叠至窗口结束并取得新鲜复核。",
+        "派发补证单 ticket-obs-river.example.test-zone-default，并保存当时使用的发行/观察快照。",
+        "全程保持 DNSSEC 验证开启；不要以关闭验证作为处置手段。"
+      ],
+      "decision": "complete_new_handover_hold_old_retirement"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "ticket-obs-river.example.test-zone-default",
+      "kind": "observation_disagreement",
+      "zone": "river.example.test",
+      "group": "zone-default",
+      "opened_at": 62,
+      "status": "pending_fresh_evidence",
+      "operative_chains": [
+        "chain-new",
+        "chain-old"
+      ],
+      "cache_lag_explained_ids": [
+        "view-b"
+      ],
+      "wait_until": 70,
+      "needed_confirmations": [
+        {
+          "party": "observer",
+          "message": "请在缓存窗口结束（as_of>70）由 zone-default 组各观测点重新探测 river.example.test，回报对新链的新鲜验证。"
+        }
+      ],
+      "used_publication_ids": [
+        "parent-old",
+        "parent-update",
+        "new-served"
+      ],
+      "used_observation_ids": [
+        "view-a",
+        "view-b"
+      ],
+      "evidence_snapshot": {
+        "publications": [
+          {
+            "source": "dns_state",
+            "id": "parent-old",
+            "record": {
+              "id": "parent-old",
+              "zone": "river.example.test",
+              "published": "chain-old",
+              "at": 40,
+              "keep_until": 70
+            }
+          },
+          {
+            "source": "dns_state",
+            "id": "parent-update",
+            "record": {
+              "id": "parent-update",
+              "zone": "river.example.test",
+              "authorized_chains": [
+                "chain-old",
+                "chain-new"
+              ],
+              "published_at": 54
+            }
+          },
+          {
+            "source": "dns_state",
+            "id": "new-served",
+            "record": {
+              "id": "new-served",
+              "zone": "river.example.test",
+              "served": [
+                "chain-new"
+              ],
+              "first_seen": 52
+            }
+          }
+        ],
+        "observations": [
+          {
+            "source": "validation",
+            "id": "view-a",
+            "record": {
+              "id": "view-a",
+              "zone": "river.example.test",
+              "observed": 58,
+              "trusted": "chain-new",
+              "state": "valid"
+            }
+          },
+          {
+            "source": "validation",
+            "id": "view-b",
+            "record": {
+              "id": "view-b",
+              "zone": "river.example.test",
+              "observed": 49,
+              "received": 62,
+              "trusted": "chain-old",
+              "cache_until": 70
+            }
+          }
+        ]
+      },
+      "handling_log": [
+        {
+          "handled_at": 62,
+          "action": "triage_and_dispatch_reobservation",
+          "disposition": "cache_lag_expected",
+          "finding": "不同信任链意见来自切换前观察且仍在缓存有效期，属于重叠期缓存滞后，不能据此判定新链签署失败；但旧意见不得被当作切换后的新鲜确认。",
+          "used_publication_ids": [
+            "parent-old",
+            "parent-update",
+            "new-served"
+          ],
+          "used_observation_ids": [
+            "view-a",
+            "view-b"
+          ],
+          "evidence_snapshot": {
+            "publications": [
+              {
+                "source": "dns_state",
+                "id": "parent-old",
+                "record": {
+                  "id": "parent-old",
+                  "zone": "river.example.test",
+                  "published": "chain-old",
+                  "at": 40,
+                  "keep_until": 70
+                }
+              },
+              {
+                "source": "dns_state",
+                "id": "parent-update",
+                "record": {
+                  "id": "parent-update",
+                  "zone": "river.example.test",
+                  "authorized_chains": [
+                    "chain-old",
+                    "chain-new"
+                  ],
+                  "published_at": 54
+                }
+              },
+              {
+                "source": "dns_state",
+                "id": "new-served",
+                "record": {
+                  "id": "new-served",
+                  "zone": "river.example.test",
+                  "served": [
+                    "chain-new"
+                  ],
+                  "first_seen": 52
+                }
+              }
+            ],
+            "observations": [
+              {
+                "source": "validation",
+                "id": "view-a",
+                "record": {
+                  "id": "view-a",
+                  "zone": "river.example.test",
+                  "observed": 58,
+                  "trusted": "chain-new",
+                  "state": "valid"
+                }
+              },
+              {
+                "source": "validation",
+                "id": "view-b",
+                "record": {
+                  "id": "view-b",
+                  "zone": "river.example.test",
+                  "observed": 49,
+                  "received": 62,
+                  "trusted": "chain-old",
+                  "cache_until": 70
+                }
+              }
+            ]
+          },
+          "records_preserved": true,
+          "external_lookup_performed": false
+        }
+      ]
+    },
+    {
+      "id": "ticket-recheck-river.example.test-retire-1",
+      "kind": "pre_retirement_reobservation",
+      "zone": "river.example.test",
+      "retirement_id": "retire-1",
+      "opened_at": 62,
+      "status": "pending_fresh_evidence",
+      "wait_until": 70,
+      "needed_confirmations": [
+        {
+          "party": "observer",
+          "message": "观测点 ['view-b'] 仍在缓存有效期内信任 chain-old；上级区旧证明保留期限记录为 ['parent-old']。重叠窗口边界为 70，最早在 as_of>70 并取得新鲜复核后再办理 retire-1。",
+          "evidence_ids": [
+            "view-b",
+            "parent-old",
+            "parent-update"
+          ]
+        }
+      ],
+      "used_publication_ids": [
+        "parent-old",
+        "parent-update"
+      ],
+      "used_observation_ids": [
+        "view-b"
+      ],
+      "evidence_snapshot": {
+        "publications": [
+          {
+            "source": "dns_state",
+            "id": "parent-old",
+            "record": {
+              "id": "parent-old",
+              "zone": "river.example.test",
+              "published": "chain-old",
+              "at": 40,
+              "keep_until": 70
+            }
+          },
+          {
+            "source": "dns_state",
+            "id": "parent-update",
+            "record": {
+              "id": "parent-update",
+              "zone": "river.example.test",
+              "authorized_chains": [
+                "chain-old",
+                "chain-new"
+              ],
+              "published_at": 54
+            }
+          }
+        ],
+        "observations": [
+          {
+            "source": "validation",
+            "id": "view-b",
+            "record": {
+              "id": "view-b",
+              "zone": "river.example.test",
+              "observed": 49,
+              "received": 62,
+              "trusted": "chain-old",
+              "cache_until": 70
+            }
+          }
+        ]
+      },
+      "handling_log": [
+        {
+          "handled_at": 62,
+          "action": "open_reobservation_request",
+          "disposition": "wait_cache_window",
+          "finding": "旧缓存/证明仍在有效期，退旧条件不满足；派单等待窗口结束后的新鲜复核。",
+          "used_publication_ids": [
+            "parent-old",
+            "parent-update"
+          ],
+          "used_observation_ids": [
+            "view-b"
+          ],
+          "evidence_snapshot": {
+            "publications": [
+              {
+                "source": "dns_state",
+                "id": "parent-old",
+                "record": {
+                  "id": "parent-old",
+                  "zone": "river.example.test",
+                  "published": "chain-old",
+                  "at": 40,
+                  "keep_until": 70
+                }
+              },
+              {
+                "source": "dns_state",
+                "id": "parent-update",
+                "record": {
+                  "id": "parent-update",
+                  "zone": "river.example.test",
+                  "authorized_chains": [
+                    "chain-old",
+                    "chain-new"
+                  ],
+                  "published_at": 54
+                }
+              }
+            ],
+            "observations": [
+              {
+                "source": "validation",
+                "id": "view-b",
+                "record": {
+                  "id": "view-b",
+                  "zone": "river.example.test",
+                  "observed": 49,
+                  "received": 62,
+                  "trusted": "chain-old",
+                  "cache_until": 70
+                }
+              }
+            ]
+          },
+          "external_lookup_performed": false
+        }
+      ],
+      "external_lookup_performed": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ticket-obs-river.example.test-zone-default",
+    "kind": "observation_disagreement",
+    "zone": "river.example.test",
+    "status": "pending_fresh_evidence",
+    "file": "tickets/ticket-obs-river.example.test-zone-default.json"
+  },
+  {
+    "id": "ticket-recheck-river.example.test-retire-1",
+    "kind": "pre_retirement_reobservation",
+    "zone": "river.example.test",
+    "status": "pending_fresh_evidence",
+    "file": "tickets/ticket-recheck-river.example.test-retire-1.json"
+  }
+]

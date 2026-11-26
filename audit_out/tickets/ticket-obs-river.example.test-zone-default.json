@@ -1,0 +1,180 @@
+{
+  "id": "ticket-obs-river.example.test-zone-default",
+  "kind": "observation_disagreement",
+  "zone": "river.example.test",
+  "group": "zone-default",
+  "opened_at": 62,
+  "status": "pending_fresh_evidence",
+  "operative_chains": [
+    "chain-new",
+    "chain-old"
+  ],
+  "cache_lag_explained_ids": [
+    "view-b"
+  ],
+  "wait_until": 70,
+  "needed_confirmations": [
+    {
+      "party": "observer",
+      "message": "请在缓存窗口结束（as_of>70）由 zone-default 组各观测点重新探测 river.example.test，回报对新链的新鲜验证。"
+    }
+  ],
+  "used_publication_ids": [
+    "parent-old",
+    "parent-update",
+    "new-served"
+  ],
+  "used_observation_ids": [
+    "view-a",
+    "view-b"
+  ],
+  "evidence_snapshot": {
+    "publications": [
+      {
+        "source": "dns_state",
+        "id": "parent-old",
+        "record": {
+          "id": "parent-old",
+          "zone": "river.example.test",
+          "published": "chain-old",
+          "at": 40,
+          "keep_until": 70
+        }
+      },
+      {
+        "source": "dns_state",
+        "id": "parent-update",
+        "record": {
+          "id": "parent-update",
+          "zone": "river.example.test",
+          "authorized_chains": [
+            "chain-old",
+            "chain-new"
+          ],
+          "published_at": 54
+        }
+      },
+      {
+        "source": "dns_state",
+        "id": "new-served",
+        "record": {
+          "id": "new-served",
+          "zone": "river.example.test",
+          "served": [
+            "chain-new"
+          ],
+          "first_seen": 52
+        }
+      }
+    ],
+    "observations": [
+      {
+        "source": "validation",
+        "id": "view-a",
+        "record": {
+          "id": "view-a",
+          "zone": "river.example.test",
+          "observed": 58,
+          "trusted": "chain-new",
+          "state": "valid"
+        }
+      },
+      {
+        "source": "validation",
+        "id": "view-b",
+        "record": {
+          "id": "view-b",
+          "zone": "river.example.test",
+          "observed": 49,
+          "received": 62,
+          "trusted": "chain-old",
+          "cache_until": 70
+        }
+      }
+    ]
+  },
+  "handling_log": [
+    {
+      "handled_at": 62,
+      "action": "triage_and_dispatch_reobservation",
+      "disposition": "cache_lag_expected",
+      "finding": "不同信任链意见来自切换前观察且仍在缓存有效期，属于重叠期缓存滞后，不能据此判定新链签署失败；但旧意见不得被当作切换后的新鲜确认。",
+      "used_publication_ids": [
+        "parent-old",
+        "parent-update",
+        "new-served"
+      ],
+      "used_observation_ids": [
+        "view-a",
+        "view-b"
+      ],
+      "evidence_snapshot": {
+        "publications": [
+          {
+            "source": "dns_state",
+            "id": "parent-old",
+            "record": {
+              "id": "parent-old",
+              "zone": "river.example.test",
+              "published": "chain-old",
+              "at": 40,
+              "keep_until": 70
+            }
+          },
+          {
+            "source": "dns_state",
+            "id": "parent-update",
+            "record": {
+              "id": "parent-update",
+              "zone": "river.example.test",
+              "authorized_chains": [
+                "chain-old",
+                "chain-new"
+              ],
+              "published_at": 54
+            }
+          },
+          {
+            "source": "dns_state",
+            "id": "new-served",
+            "record": {
+              "id": "new-served",
+              "zone": "river.example.test",
+              "served": [
+                "chain-new"
+              ],
+              "first_seen": 52
+            }
+          }
+        ],
+        "observations": [
+          {
+            "source": "validation",
+            "id": "view-a",
+            "record": {
+              "id": "view-a",
+              "zone": "river.example.test",
+              "observed": 58,
+              "trusted": "chain-new",
+              "state": "valid"
+            }
+          },
+          {
+            "source": "validation",
+            "id": "view-b",
+            "record": {
+              "id": "view-b",
+              "zone": "river.example.test",
+              "observed": 49,
+              "received": 62,
+              "trusted": "chain-old",
+              "cache_until": 70
+            }
+          }
+        ]
+      },
+      "records_preserved": true,
+      "external_lookup_performed": false
+    }
+  ]
+}
